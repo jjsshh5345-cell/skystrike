@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKY STRIKE — 웹 비행 슈팅 게임</title>
+<meta name="description" content="브라우저에서 바로 즐기는 비행기 슈팅 게임. 적기를 격추하고 글로벌 랭킹에 도전하세요.">
+
+<!-- ═══════════════════════════════════════════════════════════
+     [애드센스 자리 1] 사이트 승인 후, 애드센스에서 발급받은
+     사이트 소유 확인용 <script> 태그를 아래에 붙여넣으세요.
+     예시:
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+             crossorigin="anonymous"></script>
+     ═══════════════════════════════════════════════════════════ -->
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>SKY STRIKE</h1>
+  <p class="tagline">방향키로 조종 · SPACE 발사 · Z 키 EMP</p>
+</header>
+
+<main class="layout">
+
+  <!-- ── 좌측 광고 배너 (160x600 스카이스크래퍼 권장) ─────────────
+       [애드센스 자리 2] 승인 후 이 div 안에 광고 유닛 코드를 넣으세요.
+       예시:
+       <ins class="adsbygoogle" style="display:block"
+            data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+            data-ad-slot="1111111111"
+            data-ad-format="auto"></ins>
+       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       ─────────────────────────────────────────────────────── -->
+  <aside class="ad-slot ad-side" id="ad-left">
+    <span class="ad-placeholder">AD 160×600</span>
+  </aside>
+
+  <!-- ── 게임 영역 ── -->
+  <section class="game-wrap">
+    <div class="game-frame">
+      <canvas id="game" width="480" height="640"></canvas>
+
+      <!-- 시작 화면 -->
+      <div class="overlay" id="screen-start">
+        <h2>SKY STRIKE</h2>
+        <ul class="howto">
+          <li><b>← ↑ ↓ →</b> 이동</li>
+          <li><b>SPACE</b> 미사일 연사</li>
+          <li><b>Z</b> EMP 폭탄 (적탄 제거 + 무적, 쿨타임 15초)</li>
+        </ul>
+        <button class="btn" id="btn-start">게임 시작</button>
+        <button class="btn btn-ghost" id="btn-board">랭킹 보기</button>
+      </div>
+
+      <!-- 게임 오버 + 이름 입력 -->
+      <div class="overlay hidden" id="screen-over">
+        <h2>GAME OVER</h2>
+        <p class="final-score">SCORE <span id="final-score">0</span></p>
+        <div class="name-entry">
+          <input type="text" id="player-name" maxlength="12" placeholder="이름 입력 (최대 12자)">
+          <button class="btn" id="btn-submit">점수 등록</button>
+        </div>
+        <p class="submit-msg" id="submit-msg"></p>
+        <button class="btn btn-ghost" id="btn-restart">다시 시작</button>
+      </div>
+
+      <!-- 리더보드 -->
+      <div class="overlay hidden" id="screen-board">
+        <h2>GLOBAL TOP 10</h2>
+        <ol class="board-list" id="board-list"><li>불러오는 중…</li></ol>
+        <button class="btn btn-ghost" id="btn-board-close">닫기</button>
+      </div>
+    </div>
+
+    <!-- 게임 소개 텍스트: 애드센스는 "콘텐츠"가 있어야 승인됩니다.
+         게임 페이지 하단에 조작법·공략·업데이트 노트 같은 실질적인
+         텍스트 콘텐츠를 계속 추가하는 것이 승인/유지에 유리합니다. -->
+    <article class="game-info">
+      <h3>게임 소개</h3>
+      <p>SKY STRIKE는 설치 없이 브라우저에서 바로 실행되는 종스크롤 슈팅 게임입니다.
+         시간이 지날수록 적기의 출현 간격이 짧아지고 탄속이 빨라지므로,
+         EMP 폭탄(Z 키)을 아껴 두었다가 탄막이 화면을 덮는 순간에 사용하는 것이 핵심 전략입니다.</p>
+      <h3>조작법</h3>
+      <p>방향키로 기체를 조종하고 스페이스바를 누르고 있으면 미사일이 자동 연사됩니다.
+         피격 시 목숨이 1 줄어들고 1.5초간 무적 상태(깜빡임)가 됩니다. 목숨은 총 3개입니다.</p>
+    </article>
+  </section>
+
+  <!-- ── 우측 광고 배너 ──
+       [애드센스 자리 3] 좌측과 동일한 방식으로 광고 유닛 코드 삽입 -->
+  <aside class="ad-slot ad-side" id="ad-right">
+    <span class="ad-placeholder">AD 160×600</span>
+  </aside>
+
+</main>
+
+<!-- ── 하단 광고 배너 (728x90 리더보드 권장) ──
+     [애드센스 자리 4] 모바일에서는 좌우 배너가 숨겨지고 이 배너만 노출됩니다. -->
+<div class="ad-slot ad-bottom" id="ad-bottom">
+  <span class="ad-placeholder">AD 728×90</span>
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 SKY STRIKE · 문의: contact@example.com</p>
+  <!-- 애드센스 승인에는 개인정보처리방침 페이지가 사실상 필수입니다.
+       privacy.html 을 만들어 아래 링크를 연결하세요. -->
+  <a href="privacy.html">개인정보처리방침</a>
+</footer>
+
+<!-- Firebase SDK (compat 빌드: 별도 번들러 없이 <script>로 사용 가능) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

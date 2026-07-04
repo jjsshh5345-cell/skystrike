@@ -1,0 +1,112 @@
+/* ═══ SKY STRIKE — style.css ═══ */
+:root{
+  --bg:#0b1020;
+  --panel:#131a30;
+  --line:#26304f;
+  --text:#dfe6ff;
+  --dim:#7b86ab;
+  --accent:#4dd6ff;   /* 시안 네온 */
+  --danger:#ff5570;
+  --gold:#ffd166;
+  --font-display:"Verdana",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-display);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+}
+.site-header{text-align:center;padding:18px 0 10px}
+.site-header h1{
+  font-size:28px;letter-spacing:8px;color:var(--accent);
+  text-shadow:0 0 12px rgba(77,214,255,.5);
+}
+.tagline{color:var(--dim);font-size:13px;margin-top:4px}
+
+/* ── 3단 레이아웃: 광고 | 게임 | 광고 ── */
+.layout{
+  display:flex;justify-content:center;align-items:flex-start;
+  gap:24px;padding:12px;flex:1;
+}
+.game-wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.game-frame{position:relative;width:480px;height:640px}
+canvas#game{
+  display:block;background:#060913;
+  border:1px solid var(--line);border-radius:8px;
+  width:100%;height:100%;
+}
+
+/* ── 광고 슬롯 ── */
+.ad-slot{
+  display:flex;align-items:center;justify-content:center;
+  border:1px dashed var(--line);border-radius:6px;color:var(--dim);
+  font-size:12px;letter-spacing:2px;
+}
+.ad-side{width:160px;height:600px;position:sticky;top:12px}
+.ad-bottom{width:728px;max-width:95%;height:90px;margin:8px auto 16px}
+
+/* ── 오버레이(시작/게임오버/랭킹) ── */
+.overlay{
+  position:absolute;inset:0;border-radius:8px;
+  background:rgba(6,9,19,.88);backdrop-filter:blur(3px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;text-align:center;padding:24px;
+}
+.overlay.hidden{display:none}
+.overlay h2{font-size:30px;letter-spacing:6px;color:var(--accent)}
+#screen-over h2{color:var(--danger)}
+.howto{list-style:none;color:var(--dim);font-size:14px;line-height:2}
+.howto b{color:var(--text)}
+.final-score{font-size:16px;color:var(--dim)}
+.final-score span{color:var(--gold);font-size:26px;margin-left:8px}
+
+.btn{
+  font-family:inherit;font-size:15px;letter-spacing:2px;
+  padding:12px 34px;border-radius:6px;border:1px solid var(--accent);
+  background:var(--accent);color:#04121a;cursor:pointer;font-weight:700;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.name-entry{display:flex;gap:8px}
+#player-name{
+  font-family:inherit;font-size:15px;padding:11px 14px;width:200px;
+  border-radius:6px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);outline:none;
+}
+#player-name:focus{border-color:var(--accent)}
+.submit-msg{font-size:13px;color:var(--gold);min-height:18px}
+
+.board-list{
+  list-style:none;width:100%;max-width:320px;
+  counter-reset:rank;font-size:15px;
+}
+.board-list li{
+  display:flex;justify-content:space-between;
+  padding:8px 12px;border-bottom:1px solid var(--line);
+  counter-increment:rank;
+}
+.board-list li::before{content:counter(rank) ".";color:var(--dim);margin-right:10px}
+.board-list li .score{color:var(--gold)}
+
+/* ── 게임 소개(콘텐츠 영역) ── */
+.game-info{
+  width:480px;max-width:95vw;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:20px 24px;
+  font-size:14px;line-height:1.7;color:var(--dim);
+}
+.game-info h3{color:var(--text);margin:10px 0 6px;font-size:15px}
+.game-info h3:first-child{margin-top:0}
+
+.site-footer{
+  text-align:center;color:var(--dim);font-size:12px;
+  padding:16px;border-top:1px solid var(--line);
+}
+.site-footer a{color:var(--dim)}
+
+/* ── 반응형: 모바일에서는 좌우 배너 숨김 ── */
+@media (max-width:900px){
+  .ad-side{display:none}
+  .game-frame{width:min(480px,95vw);height:calc(min(480px,95vw)*640/480)}
+}
